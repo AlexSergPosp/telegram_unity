@@ -1,0 +1,43 @@
+.sheet {
+  inset: auto 0 max(0px, calc((100dvh - min(200vw, 100dvh, 1080px)) / 2));
+  width: min(100%, 50dvh, 540px);
+  max-width: none;
+  max-height: 76dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 17px 17px 0 0;
+  background: #edf4ef;
+  color: var(--ink);
+  box-shadow: 0 -3px #b8d9e0, 0 -10px 40px #2137447a;
+}
+.sheet::backdrop { background: #22334150; }
+.sheet-inner { padding: 12px 15px max(16px, env(safe-area-inset-bottom)); }
+.sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 8px; }
+.sheet-heading h1 { margin: 0; font-size: clamp(20px, 7cqw, 30px); font-weight: 1000; }
+.sheet-heading button {
+  flex-shrink: 0; width: 44px; height: 44px; background: var(--lavender);
+  color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; font: bold 25px/1 Arial;
+}
+.sheet p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.sheet-card {
+  display: grid; gap: 5px; padding: 10px;
+  border: 2px solid var(--ink); border-radius: 10px;
+  background: #d9e8ef; box-shadow: 0 2px #8aabb3;
+}
+.sheet-card + .sheet-card { margin-top: 7px; }
+.sheet-card strong { font-size: 17px; }
+.sheet-card span { color: #334e64; font-size: 13px; }
+.sheet-card .delta { color: #275c34; font-size: 16px; font-weight: bold; }
+.sheet-button {
+  min-height: 48px; width: 100%; margin-top: 10px; padding: 3px 8px; border: 2px solid var(--ink);
+  border-radius: 9px; box-shadow: inset 0 3px #ffffff77, 0 2px var(--ink);
+  background: var(--lime); color: var(--ink); font-size: 16px; font-weight: 1000;
+}
+.sheet-button:disabled { background: #cedbdc; color: #485963; }
+.sheet-button:active:not(:disabled) { transform: translateY(2px); }
+.sheet-card[data-status="won"] { border-color: var(--teal); }
+.sheet-card[data-status="active"] { border-color: var(--gold); }
+.sheet[data-panel="final"] { inset: 0; width: min(calc(100% - 22px), calc(50dvh - 12px), 419px); margin: auto; border: 3px solid var(--ink); border-radius: 15px; }
+.sheet[data-panel="final"] h1 { color: #28673f; }

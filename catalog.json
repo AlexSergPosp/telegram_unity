@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+{%- assign separator = "" -%}
+{%- assign files = site.static_files | map: "path" -%}
+{%- for file in files -%}
+  {%- assign parts = file | split: "/" -%}
+  {%- if parts.size == 4 and parts[1] == "games" and parts[3] == "index.html" -%}
+    {%- assign metadata = file | replace: "/index.html", "/card.json" -%}
+    {{ separator }}{"id":{{ parts[2] | jsonify }},"meta":{% if files contains metadata %}true{% else %}false{% endif %}}
+    {%- assign separator = "," -%}
+  {%- endif -%}
+{%- endfor -%}
+]

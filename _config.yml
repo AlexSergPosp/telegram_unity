@@ -1,0 +1,15 @@
+exclude:
+  - tools
+  - test
+  - README.md
+  - package.json
+  - node_modules
+  - preview.cmd
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+defaults:
+  - scope:
+      path: "games"
+    values:
+      layout: null

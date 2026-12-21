@@ -1,0 +1,60 @@
+.bench { --line:calc(21.5cqw - 21px); }
+@media (max-height:668px), (max-width:334px) {
+  .bench { --line:calc(24cqw - 21px); }
+}
+.training { min-height:0; background:#fff8e8; }
+.bench.open #team { flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; padding-bottom:env(safe-area-inset-bottom); }
+.bench:not(.open) .player:nth-child(n+3), .bench:not(.open) .details { display:none; }
+.player { --accent:#21684b; background:#fff8e8; box-shadow:inset 0 -1px #acbfba; }
+.player:nth-child(even) { background:#ecf5ee; }
+.player:first-child { --accent:#245b8c; }
+.train {
+  display:grid; width:100%; height:var(--line);
+  grid-template-columns:min(13.5cqw,calc(var(--line) - 9px)) minmax(0,1fr) 28cqw;
+  grid-template-rows:1fr auto; gap:0 2.2cqw; align-items:center; padding:4px 2.3cqw 5px;
+  background:transparent; border:0; color:#203951; text-align:left;
+}
+.train .face { grid-row:1/3; position:relative; width:100%; align-self:center; }
+.train .face b {
+  position:absolute; bottom:-2px; left:-2px; right:-2px; padding:1px;
+  border:1px solid #203951; border-radius:4px; background:var(--accent); color:white;
+  text-align:center; font:800 clamp(8px,2.55cqw,13px)/1 Arial,sans-serif; white-space:nowrap;
+}
+.train .face b[data-level]::before { content:"Ур. "; }
+.train .face b.large::before { content:""; }
+.lesson { display:grid; gap:1px; min-width:0; }
+.lesson-name { display:flex; gap:3px; align-items:center; justify-content:space-between; }
+.volley { color:#874411; white-space:nowrap; font-size:3cqw; font-weight:700; font-variant-numeric:tabular-nums; }
+.lesson strong { font-size:clamp(12px,3.85cqw,19px); line-height:1.12; font-weight:850; }
+.lesson em { color:var(--accent); font-size:clamp(11px,3.45cqw,17px); font-weight:800; font-style:normal; line-height:1.12; white-space:nowrap; }
+.technique { color:#506474; font-size:clamp(10px,3cqw,15px); font-weight:650; line-height:1.15; white-space:nowrap; }
+.rise .technique { color:#945823; }
+.pay {
+  grid-column:3; grid-row:1/3; display:grid; justify-items:center; align-content:center;
+  height:100%; max-height:16cqw; gap:1px; border:1.5px solid #2b4938; border-radius:8px;
+  background:#bee976; color:#23402e; box-shadow:inset 0 2px #e3f9b2,0 2px #4a6f47; overflow:hidden;
+}
+.pay>b { font-size:clamp(11px,3.2cqw,16px); line-height:1.1; font-weight:800; }
+.pay>span { display:flex; align-items:center; gap:3px; white-space:nowrap; }
+.pay i { font-size:clamp(14px,4.4cqw,21px); line-height:1; font-weight:850; font-style:normal; }
+.pay i.tight { font-size:3.75cqw; }
+.pay canvas { width:5.2cqw; height:auto; }
+.train:disabled .pay { position:relative; background:#e0e9e7; border-color:#9aacb1; color:#536c78; box-shadow:inset 0 2px #f6faf6; }
+.train:disabled .pay::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#68b77a var(--funds),#bed0cc var(--funds)); }
+.train:enabled:active .pay { transform:translateY(1px); box-shadow:none; }
+.train:focus-visible { outline-color:#246f9c; }
+.details { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; padding:0 2.3cqw 7px; }
+.details small { font-size:clamp(10px,3cqw,14px); color:#305369; line-height:1.2; font-weight:650; }
+.details .extra { color:#725323; }
+.details .perk { flex:1; min-width:46%; }
+.details:not(:has(>:not([hidden]))) { display:none; }
+.toolbar .pack { flex:none; min-width:33px; padding:0 3px; border:1px solid #10283b; border-radius:7px; background:#466881; color:#fff8e8; font-size:12px; }
+.toolbar .pack[aria-pressed=true] { background:#ffdc72; color:#203951; }
+.bench.open .pack { display:none; }
+@container(max-width:355px) {
+  .train { padding-block:3px 4px; }
+  .lesson strong { font-size:3.75cqw; }
+  .lesson { gap:0; }
+  .technique { font-size:3cqw; }
+  .toolbar:has(.pack:not([hidden])) #expand { font-size:11px; }
+}

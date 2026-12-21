@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --ink: #292832;
+  --paper: #fff8e8;
+  --lime: #bee66e;
+  --gold: #ffdb73;
+  --lavender: #b5d6f2;
+  --teal: #a4dfc5;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at center, #537788, #243846 74%);
+  color: var(--paper);
+  overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+button:disabled { cursor: default; }
+button, canvas, img { -webkit-tap-highlight-color: transparent; }
+canvas[data-icon] { display: block; width: 23px; height: 23px; flex: none; }
+
+.game {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 6.25% minmax(0, 1fr) 21.5%;
+  width: min(100%, 50vh, 540px);
+  width: min(100%, 50dvh, 540px);
+  aspect-ratio: 1 / 2;
+  container-type: inline-size;
+  margin-inline: auto;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #658596, 0 14px 56px #112936;
+  overflow: hidden;
+  user-select: none;
+}
+
+.hud {
+  display: grid; grid-template-columns: 36% 32% 32%; align-items: center;
+  color: #203951; background: #fff9ee; padding: 0 2.1cqw;
+  font-variant-numeric: tabular-nums;
+}
+.wallet {
+  height: 78%; display: flex; align-items: center; gap: 1cqw; padding: 0 1cqw;
+  background: #ffdc6f; border: 2px solid var(--ink); border-radius: 3cqw;
+  box-shadow: inset 0 3px #fff1aa, inset 0 -3px #efaf44;
+}
+.wallet canvas { width: 8.5cqw; height: auto; }
+.hud strong { font-size: 5.7cqw; font-weight: 900; line-height: 1; white-space: nowrap; }
+.wallet strong { color: #39281c; }
+#income { color: #105724; font: 900 3.8cqw/1 Arial,sans-serif; margin-left: auto; white-space: nowrap; }
+.wallet:has(#income:not([hidden])):has(strong[data-long]),
+.wallet:has(#income[data-long]:not([hidden])) {
+  display:grid; grid-template-columns:8.5cqw 1fr; grid-template-rows:1fr 1fr; gap:0 1cqw;
+  text-align:center; justify-items:center;
+}
+.wallet:has(#income:not([hidden])):has(strong[data-long]) canvas,
+.wallet:has(#income[data-long]:not([hidden])) canvas { grid-row:span 2; }
+.wallet:has(#income:not([hidden])) strong[data-long],
+.wallet:has(#income[data-long]:not([hidden])) strong { align-self:end; font-size:4cqw; }
+.wallet:has(strong[data-long]) #income, #income[data-long] { font-size:3.2cqw; margin:0; align-self:start; transform-origin:center; }
+.rate { display: flex; align-items: center; justify-content: center; gap: 1.5cqw; }
+.rate + .rate { border-left: 1.5px solid #c9d1cf; }
+.rate canvas { width: 8.6cqw; height: auto; }
+.rate div { display: grid; min-width: 13cqw; gap: .5cqw; }
+.rate strong { color:#1c6094; font-size: 5.2cqw; }
+.rate:last-child strong { color: #13714f; }
+.rate small { font-size: 3.35cqw; line-height: 1; font-weight: 750; }
+.hud strong[data-long] { font-size: 4.1cqw; }
+.hud strong[data-wide] { font-size: 3.55cqw; }
+.sr {
+  position: absolute; clip-path: inset(50%); overflow: hidden;
+  width: 1px; height: 1px; white-space: nowrap;
+}
+
+@media (max-height:668px), (max-width:334px) {
+  .game { grid-template-rows:6.25% minmax(0,1fr) 24%; }
+}

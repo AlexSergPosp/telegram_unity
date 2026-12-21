@@ -1,0 +1,4 @@
+.keeper.has-motion { animation: none !important; transform: none !important; }
+.keeper.has-motion > img { opacity: 0; }
+.keeper.has-motion::before { display: none; }
+.keeper-motion { position: absolute; pointer-events: none; max-width: none; }
