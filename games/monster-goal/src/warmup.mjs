@@ -1,7 +1,13 @@
-// Warm the other keepers only after the first visible lineup is ready.
+import { opponentFor } from './views.mjs';
+
 const keepers = new Map();
-export function preloadKeepers(opponents) {
-  for (const {src} of opponents) {
+export function preloadKeepers(match) {
+  const {state,level} = match;
+  if (match.onMap || state.mode === 'boss') return;
+  for (let step = 1; step <= 2; step++) {
+    const goals = state.goals + step;
+    if (goals >= 10) break;
+    const {src} = opponentFor({level,state:{...state,goals,transition:null}});
     if (keepers.has(src)) continue;
     const image = new Image();
     image.fetchPriority = 'low';

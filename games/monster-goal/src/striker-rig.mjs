@@ -10,9 +10,9 @@ export class StrikerRig {
     this.kicks=0;
     this.currentTime=0;
     this.original=new Image();
-    this.original.src='./assets/art/striker/original.png';
+    this.original.src='./assets/art/striker/original.webp';
     this.heads=new Image();
-    this.heads.src='./assets/art/striker/heads.png';
+    this.heads.fetchPriority='low';
     node.style.animation='none';
 
   }

@@ -60,7 +60,7 @@ export class WingFX {
   constructor(reduced = false) {
     this.reduced = reduced;
     this.portraits = new Image();
-    this.portraits.src = './assets/art/lineup.webp';
+    this.portraits.src = './assets/art/lineup-lite.webp';
   }
 
   point(shot, t, w, h) {

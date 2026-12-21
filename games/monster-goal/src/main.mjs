@@ -11,7 +11,7 @@ import { Match } from './match.mjs';
 import { Motion } from './motion.mjs';
 import { GameSound } from './audio.mjs';
 import { drawIcon } from './icons.mjs';
-import { opponentFor, opponents, paint } from './views.mjs';
+import { opponentFor, paint } from './views.mjs';
 
 const SLOT = 'monster-goal:match-v1';
 const SOUND = 'monster-goal:sound';
@@ -40,7 +40,8 @@ const keeperImage = nodes.keeper.querySelector('img');
 function startMatch() {
   lastFrame = performance.now();
   requestAnimationFrame(frame);
-  preloadKeepers(opponents);
+  preloadKeepers(match);
+  motion.rig.heads.src = './assets/art/striker/heads.webp';
 }
 const motion = new Motion({
   canvas: nodes.motion, striker: nodes.striker, keeper: nodes.keeper,
@@ -68,6 +69,7 @@ function draw() {
 }
 function setKeeper() {
   keeperImage.src = opponentFor(match).src;
+  if (document.readyState==='complete') preloadKeepers(match);
 }
 function announce(title, detail, kind, duration) {
   nodes.callout.hidden = false;
@@ -146,7 +148,7 @@ function manual(event, corner = null) {
 function frame(now) {
   const elapsed = Math.max(0, Math.min(.08, (now - lastFrame) / 1000));
   lastFrame = now;
-  if (!document.hidden && !nodes.sheet.open) {
+  if (!document.hidden && !nodes.sheet.open && keeperImage.complete) {
     time += elapsed;
     const event = match.advance(elapsed);
     if (event) {

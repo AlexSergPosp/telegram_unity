@@ -23,7 +23,7 @@
 #sizes { display:flex; gap:3px; }
 #sizes button { min-width:34px; min-height:36px; padding:0 5px; border:1px solid #6a8798; border-radius:6px; background:#e3edf1; color:#203951; font-size:11px; font-weight:800; }
 #sizes button[aria-pressed=true] { background:#ffdc72; border-color:#203951; box-shadow:inset 0 2px #fff4c5; }
-.face { background:url('../assets/art/lineup.webp') 0 0 / 300% 200%; aspect-ratio:1; border:1.5px solid #263646; border-radius:9px; }
+.face { background:url('../assets/art/lineup-lite.webp') 0 0 / 300% 200%; aspect-ratio:1; border:1.5px solid #263646; border-radius:9px; }
 .face-1 { background-position:50% 0; }
 .face-2 { background-position:100% 0; }
 .face-3 { background-position:0 100%; }
