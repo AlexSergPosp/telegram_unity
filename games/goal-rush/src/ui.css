@@ -9,14 +9,14 @@ canvas{display:block;pointer-events:none}
 header{display:flex;align-items:center;justify-content:space-between;flex:1.08;padding:1cqw 2.6cqw;min-height:12cqw;max-height:17cqw;border-bottom:.55cqw solid var(--ink);gap:5cqw}
 #wallet,#health,#audio{height:9.3cqw;display:flex;position:relative;align-items:center;border:.55cqw solid var(--ink);border-radius:2.5cqw}
 #wallet{width:30%;padding-left:9.5cqw;justify-content:center;background:var(--yellow);box-shadow:0 .6cqw #be8837;font-size:5.6cqw}
-#wallet canvas{position:absolute;width:9.7cqw;left:-.4cqw}
-#health{flex:1;height:7cqw;background:#742f4b;justify-content:center;border-radius:5cqw;margin-left:1.5cqw}
-#health canvas{position:absolute;width:10cqw;left:-5cqw}
-#health b{z-index:1;color:white;font-size:4.1cqw;-webkit-text-stroke:.76cqw #45172a;paint-order:stroke fill;letter-spacing:.04cqw}
-#health i{position:absolute;inset:0;background:linear-gradient(#ff8490 18%,#f34c62 22% 78%,#d53852 78%);border-radius:4cqw;transform-origin:left}
+#wallet canvas{position:absolute;width:9.3cqw;left:0}
+#health{flex:1;height:7cqw;background:#612b3b;justify-content:center;border-radius:5cqw;margin-left:1.5cqw}
+#health canvas{position:absolute;width:9.5cqw;left:-5cqw}
+#health b{z-index:1;color:white;margin-left:2cqw;font-size:3.75cqw;-webkit-text-stroke:.76cqw #45172a;paint-order:stroke fill;letter-spacing:.04cqw}
+#health i{position:absolute;inset:0;background:linear-gradient(#ff8490 18%,#f34c62 22% 78%,#d53852 78%);border-radius:4cqw;transform-origin:left;transition:transform .18s}
 #audio{width:9.3cqw;justify-content:center;background:#c6e8f7;box-shadow:0 .55cqw #6893a7}
 #audio canvas{width:7cqw}
-#field{position:relative;width:100%;aspect-ratio:360/460;overflow:hidden;cursor:pointer;touch-action:none;flex:none}
+#field{position:relative;width:100%;aspect-ratio:360/460;overflow:hidden;touch-action:none;flex:none}
 #pitch{width:100%;height:100%}
 #progress{display:flex;align-items:center;position:absolute;top:0;width:100%;height:9.6cqw;padding:0 2.6cqw;gap:3.6cqw;font-size:4.08cqw;background:var(--navy);color:var(--cream);border-bottom:.55cqw solid var(--ink)}
 #venue{color:#ffdf72}
@@ -25,20 +25,11 @@ header{display:flex;align-items:center;justify-content:space-between;flex:1.08;p
 #route i.current{background:#ffc641;box-shadow:inset 0 .6cqw #fff28e}
 #route i.done{background:#b2ea63}
 #route canvas{width:7cqw;margin-left:-3.8cqw;z-index:1}
-#impact{position:absolute;bottom:3.6cqw;left:10.6cqw;width:79cqw;height:12.5cqw;justify-content:center}
-#meter{position:relative;width:95%;height:10.9cqw;padding-left:10cqw;background:#243a56;border:.7cqw solid var(--ink);border-radius:4cqw;box-shadow:0 .9cqw #14283e;display:grid;place-items:center;overflow:hidden}
-#meter i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(#7beaff 15%,#3696bc 15% 80%,#267699 80%)}
-#meter b{position:relative;font-size:4cqw;color:white;-webkit-text-stroke:.78cqw #242036;paint-order:stroke fill}
-#impact canvas{position:absolute;left:-1.5cqw;width:15cqw;padding:1.3cqw;border:.7cqw solid var(--ink);border-radius:50%;background:#a8e6fb;box-shadow:0 .7cqw var(--ink)}
-#impact.ready #meter i{background:linear-gradient(#ffec8e 16%,#ffc135 16% 78%,#e98434 78%)}
-#impact.ready #meter b{font-size:4.3cqw;-webkit-text-stroke:0;color:#352135}
-#impact.ready canvas{background:#ff882f;animation:charged .9s alternate ease-in-out infinite}
-@keyframes charged{to{transform:rotate(9deg) scale(1.06);box-shadow:0 0 3cqw #ffef56}}
 #shop{flex:4.75;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));border-top:.8cqw solid var(--ink);min-height:0}
 .upgrade{flex:1;width:100%;padding:0 2.7cqw;gap:3cqw;min-height:0;text-align:left;border-bottom:.4cqw solid #c9c8b5}
 .upgrade:nth-of-type(even){background:#e7f2eb}
 .portrait{position:relative;display:flex;align-items:center;justify-content:center;flex:none;border:.52cqw solid var(--ink);border-radius:2.6cqw;height:85%;max-height:15cqw;width:15cqw;background:#ffe295;padding-bottom:2.2cqw}
-.portrait canvas{height:100%;max-width:12cqw;object-fit:contain}
+.portrait canvas{width:93%;height:93%;max-width:12cqw;object-fit:contain}
 .portrait small{background:#315779;position:absolute;bottom:-.2cqw;width:102%;border-radius:.2cqw .2cqw 1.8cqw 1.8cqw;font-size:3cqw;text-align:center;color:white;line-height:1.08}
 .upgrade:nth-of-type(2) .portrait{background:#abdfda}
 .upgrade:nth-of-type(3) .portrait{background:#ffd1c1}

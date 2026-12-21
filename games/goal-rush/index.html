@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="game" content="goal-rush">
+<meta name="game-build" content="0.2.0">
 <meta name="theme-color" content="#20374c">
 <title>Убойный прорыв</title>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="./assets/runner/original.webp">
-<link rel="stylesheet" href="./src/ui.css">
+<link rel="preload" as="image" href="./assets/icons.webp">
+<link rel="stylesheet" href="./src/ui.css?v=020">
 </head>
 <body>
 <main>
 <header>
   <div id="wallet"><canvas data-icon="coin"></canvas><strong id="coins">0</strong></div>
-  <div id="health"><i></i><b></b><canvas data-icon="heart"></canvas></div>
+  <div id="health" aria-label="Здоровье Лёхи"><i></i><b></b><canvas data-icon="heart"></canvas></div>
   <button id="audio" aria-label="Выключить звук"><canvas data-icon="sound"></canvas></button>
 </header>
 <section id="field">
@@ -24,10 +26,6 @@
     <div id="route"><i></i><i></i><i></i><i></i><canvas data-icon="cup"></canvas></div>
     <span id="wave"></span>
   </div>
-  <button id="impact" aria-label="Сквозной удар">
-    <span id="meter"><i></i><b></b></span>
-    <canvas data-icon="curve"></canvas>
-  </button>
   <div id="result" hidden>
     <div><canvas data-icon="cup"></canvas>
       <h1></h1><p></p><button id="again"></button>
@@ -43,5 +41,5 @@
   </template>
 </section>
 </main>
-<script type="module" src="./src/game.min.js?v=010"></script>
+<script type="module" src="./src/game.min.js?v=020"></script>
 </body></html>
