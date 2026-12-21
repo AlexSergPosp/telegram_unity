@@ -53,4 +53,6 @@ npx --yes esbuild@0.27.2 src/main.mjs --bundle --format=esm --minify --outfile=s
 npx --yes esbuild@0.27.2 src/bundle.css --bundle "--external:*.webp" --minify --outfile=src/game.min.css
 ```
 
+После замены изображений вратарей или звука сначала пересобери встроенные ресурсы командами `node tools/keeper-preview.mjs` и `node tools/embed-audio.mjs` из корня репозитория. Для этих двух команд нужен FFmpeg. Миниатюры вратарей, эффекты и начало музыки входят в код игры. Загрузка детальных кадров и длинного трека идёт в фоне.
+
 Другие готовые сборки добавляются независимо от этих команд.

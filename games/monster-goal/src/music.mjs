@@ -25,6 +25,16 @@ export class MatchMusic {
       if (mode === 'complete') this.stop();
       return;
     }
+    this.startBuffer(key,buffer);
+    clearTimeout(this.upgrade);
+    if(key!=='victory' && this.load.full) this.upgrade=setTimeout(async()=>{
+      if(serial!==this.serial || this.context.state!=='running')return;
+      const full=await this.load.full('music/'+key+'.mp3');
+      if(full && serial===this.serial && this.context.state==='running')this.startBuffer(key,full);
+    },10000);
+  }
+
+  startBuffer(key,buffer) {
     const ctx = this.context;
     const old = this.current;
     const now = ctx.currentTime + .009;
@@ -60,6 +70,7 @@ export class MatchMusic {
   }
 
   stop() {
+    clearTimeout(this.upgrade);
     this.serial++;
     this.current?.source.stop();
     this.current = null;

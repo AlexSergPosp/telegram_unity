@@ -1,4 +1,4 @@
-import { preloadKeepers } from './warmup.mjs';
+import { showKeeper, preloadKeepers } from './warmup.mjs';
 import { showLeague } from './world-map.mjs';
 import { bossTip } from './campaign.mjs';
 import { scenery } from './stadium.mjs';
@@ -67,10 +67,7 @@ function draw() {
   paint(match, nodes, quantity);
   audio.setMode(match.state.mode);
 }
-function setKeeper() {
-  keeperImage.src = opponentFor(match).src;
-  if (document.readyState==='complete') preloadKeepers(match);
-}
+
 function announce(title, detail, kind, duration) {
   nodes.callout.hidden = false;
   nodes.callout.dataset.kind = kind;
@@ -90,7 +87,7 @@ function setSoundButton() {
 }
 function enter(event) {
   motion.reset();
-  setKeeper();
+  showKeeper(match,keeperImage);
   autoClock = autoPool = 0;
   if (!['opponent','zone'].includes(event)) {
     input.settle();
@@ -148,7 +145,7 @@ function manual(event, corner = null) {
 function frame(now) {
   const elapsed = Math.max(0, Math.min(.08, (now - lastFrame) / 1000));
   lastFrame = now;
-  if (!document.hidden && !nodes.sheet.open && keeperImage.complete) {
+  if (!document.hidden && !nodes.sheet.open) {
     time += elapsed;
     const event = match.advance(elapsed);
     if (event) {
@@ -187,6 +184,8 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+const unlock = event => { if (!nodes.sound.contains(event.target)) audio.unlock(); };
+for (const type of ['pointerdown','touchend']) byId('game').addEventListener(type,unlock,{capture:true,passive:true});
 byId('game').addEventListener('click', event => {
   if (nodes.sound.contains(event.target)) return;
   audio.unlock();
@@ -291,7 +290,7 @@ document.addEventListener('visibilitychange', () => {
 
 document.querySelectorAll('canvas[data-icon]').forEach(canvas => drawIcon(canvas));
 setSoundButton();
-setKeeper();
+showKeeper(match,keeperImage);
 motion.reset();
 draw();
 if (match.onMap) showLeague(match,nodes);

@@ -1,3 +1,4 @@
+import { keeperFrame } from './warmup.mjs';
 import { geometry, rotate, armPoint, drawMonster } from './keeper-parts.mjs';
 
 const clamp=t=>Math.min(1,Math.max(0,t));
@@ -68,7 +69,8 @@ export class KeeperMotion {
   draw(time,shot,opponent,width,height,guard=0) {
     if(!width || !height || !this.image.naturalWidth || !opponent)return;
     this.layout(width,height);
-    const box=geometry(this.image,width,height);
+    const image=keeperFrame(opponent,this.image);
+    const box=geometry(image,width,height);
     if (opponent.strength) {
       const scale=1+(opponent.strength-100)*.002;
       box.w*=scale;box.h*=scale;
@@ -136,7 +138,7 @@ export class KeeperMotion {
     g.beginPath();g.ellipse(mix(box.x,pose.x,.52),box.y+2,
       box.w*(.27-.09*airborne),box.h*.025,0,0,Math.PI*2);g.fill();
     g.globalAlpha=1;
-    drawMonster(g,this.image,pose,opponent);
+    drawMonster(g,image,pose,opponent);
   }
 }
 

@@ -30,19 +30,20 @@ export function drawMonster(g,image,pose,opponent) {
   g.save();g.globalAlpha=alpha;
   g.translate(x,y);g.rotate(angle);g.scale(w*squash,h/squash);g.translate(-.5,-.83);
   equipment(g,opponent,true);
-  const crab=image.src.includes('/04.webp');
+  const variant=opponent.src.replace('-lite.webp','.webp');
+  const crab=variant.endsWith('/04.webp');
   const lo=crab?.25:0, hi=crab?.75:1;
   // Legs carry their own kick during the dive, then plant before the next shot.
   piece(g,image,[[lo,.68],[.5,.68],[.5,1],[lo,1]],.39,.70,legL);
   piece(g,image,[[.5,.68],[hi,.68],[hi,1],[.5,1]],.61,.70,legR);
-  const mushroom=image.src.includes('/10.webp');
+  const mushroom=variant.endsWith('/10.webp');
   const top=mushroom?.245:0;
   const left=[[0,top],[.27,top],[.315,.33],[.35,.47],[.34,.555],[0,.555]];
   const right=left.map(([x,y])=>[1-x,y]);
   piece(g,image,left,.31,.48,armL);
   piece(g,image,right,.69,.48,armR);
   // Soft overlaps follow the shoulder, away from the face and shirt's main contour.
-  const broad=image.src.includes('/04.webp')||image.src.includes('/09.webp');
+  const broad=crab||variant.endsWith('/09.webp');
   const core=mushroom?[[0,0],[1,0],[1,.245],[.73,.245],[.70,.39],[.785,.56],[.76,.7],
     [.65,.76],[.35,.76],[.24,.7],[.215,.56],[.30,.39],[.27,.245],[0,.245]]:
     [[.235,0],[.765,0],[.77,.35],[.785,.55],

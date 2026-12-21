@@ -1,23 +1,7 @@
 import { Effects } from './derby-sound.mjs';
 import { MatchMusic } from './music.mjs';
 
-function makeLoader(context) {
-  const buffers = new Map();
-  return path => {
-    if (!buffers.has(path)) {
-      const pending = fetch('./assets/audio/'+path).then(response => {
-        if (!response.ok) throw Error(response.statusText);
-        return response.arrayBuffer();
-      }).then(bytes => context.decodeAudioData(bytes)).catch(error => {
-        buffers.delete(path);
-        console.warn('Sound unavailable',path,error);
-        return null;
-      });
-      buffers.set(path,pending);
-    }
-    return buffers.get(path);
-  };
-}
+import { makeLoader } from './audio-loader.mjs';
 
 export class GameSound {
   constructor(silent) {
@@ -34,7 +18,8 @@ export class GameSound {
   }
 
   setup() {
-    const ctx = this.context = new AudioContext({latencyHint:'interactive'});
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    const ctx = this.context = new Audio({latencyHint:'interactive'});
     const load = makeLoader(ctx);
     const master = this.master = ctx.createGain();
     const limiter = ctx.createDynamicsCompressor();
@@ -52,8 +37,10 @@ export class GameSound {
   }
 
   unlock() {
-    if (this.silent || document.hidden || !window.AudioContext) return;
-    if (!this.context) this.setup();
+    if (this.silent || document.hidden || !(window.AudioContext || window.webkitAudioContext)) return;
+    if (!this.context) {
+      try { this.setup(); } catch { this.context=null; this.paused=true; return; }
+    }
     const ctx = this.context;
     if (!this.paused && ctx.state === 'running') return;
     this.paused = false;
