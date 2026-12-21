@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="game" content="goal-rush">
-<meta name="game-build" content="0.4.0">
+<meta name="game-build" content="0.5.0">
 <meta name="theme-color" content="#20374c">
 <title>Убойный прорыв</title>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="./assets/runner/original.webp">
 <link rel="preload" as="image" href="./assets/icons.webp">
-<link rel="stylesheet" href="./src/ui.css?v=040">
+<link rel="stylesheet" href="./src/ui.css?v=050">
 </head>
 <body>
 <main>
@@ -25,6 +25,16 @@
     <span id="venue"></span>
     <div id="route"><i></i><i></i><i></i><i></i><canvas data-icon="cup"></canvas></div>
     <span id="wave"></span>
+  </div>
+  <div id="powers">
+    <div id="meteor">
+      <canvas></canvas>
+      <div><b>Метеор ×2</b><div class="segments"></div><small></small></div>
+    </div>
+    <button id="super" disabled>
+      <canvas></canvas>
+      <span><b>Суперудар</b><small></small></span>
+    </button>
   </div>
   <div id="result" hidden>
     <div><canvas data-icon="cup"></canvas>
@@ -41,5 +51,5 @@
   </template>
 </section>
 </main>
-<script type="module" src="./src/game.min.js?v=040"></script>
+<script type="module" src="./src/game.min.js?v=050"></script>
 </body></html>
