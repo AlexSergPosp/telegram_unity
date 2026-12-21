@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="game" content="goal-rush">
+<meta name="theme-color" content="#20374c">
+<title>Убойный прорыв</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="./assets/runner/original.webp">
+<link rel="stylesheet" href="./src/ui.css">
+</head>
+<body>
+<main>
+<header>
+  <div id="wallet"><canvas data-icon="coin"></canvas><strong id="coins">0</strong></div>
+  <div id="health"><i></i><b></b><canvas data-icon="heart"></canvas></div>
+  <button id="audio" aria-label="Выключить звук"><canvas data-icon="sound"></canvas></button>
+</header>
+<section id="field">
+  <canvas width="720" height="920" id="pitch"></canvas>
+  <div id="progress">
+    <span id="venue"></span>
+    <div id="route"><i></i><i></i><i></i><i></i><canvas data-icon="cup"></canvas></div>
+    <span id="wave"></span>
+  </div>
+  <button id="impact" aria-label="Сквозной удар">
+    <span id="meter"><i></i><b></b></span>
+    <canvas data-icon="curve"></canvas>
+  </button>
+  <div id="result" hidden>
+    <div><canvas data-icon="cup"></canvas>
+      <h1></h1><p></p><button id="again"></button>
+    </div>
+  </div>
+  <div id="loading">Лёха завязывает шнурки…</div>
+</section>
+<section id="shop" aria-label="Тренировка">
+  <template id="item">
+    <button class="upgrade"><span class="portrait"><canvas></canvas><small></small></span>
+    <span class="description"><b></b><span></span></span>
+    <span class="cost"><small>Улучшить</small><span><canvas data-icon="coin"></canvas><strong></strong></span></span></button>
+  </template>
+</section>
+</main>
+<script type="module" src="./src/game.min.js?v=010"></script>
+</body></html>

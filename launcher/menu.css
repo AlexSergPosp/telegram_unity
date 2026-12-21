@@ -76,3 +76,21 @@ iframe { width:100%; height:100%; border:0; position:absolute; inset:0 }
   .info { padding:11px 14px 15px }
   .desc { font-size:13px }
 }
+
+/* Keep the first two choices visible in a phone-sized Mini App. */
+@media (max-width:790px) {
+  #list:has(.card:nth-child(2)) { flex-direction:column; max-width:504px; gap:18px }
+  #list:has(.card:nth-child(2)) .card { width:100%; flex-direction:row; border-radius:20px }
+  .card:not(:only-child) .art { flex:none; width:43%; border:0; border-right:3px solid var(--ink); position:relative; aspect-ratio:auto }
+  .card:not(:only-child) .art img { position:absolute; inset:0; object-fit:cover; object-position:center }
+  .card:not(:only-child) .info { padding:16px 13px 18px }
+  .card:not(:only-child) .info strong { font-size:clamp(20px,5.8vw,28px) }
+  .card:not(:only-child) .info small { letter-spacing:.05em; font-size:10px }
+  .card:not(:only-child) .desc { font-size:14px; margin-top:6px }
+  .card:not(:only-child) .play { font-size:17px; margin-top:13px; padding:8px 12px }
+}
+@media (max-width:360px), (max-height:650px) and (max-width:790px) {
+  #library { padding-inline:10px }
+  .card:not(:only-child) .info { padding:12px 10px 14px }
+  .card:not(:only-child) .desc { font-size:13px }
+}

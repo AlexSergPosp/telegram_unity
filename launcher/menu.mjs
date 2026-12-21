@@ -74,7 +74,7 @@ function play(game, button) {
   loading.hidden = false;
   loading.textContent = 'Загружаем «'+game.title+'»…';
   timer = setTimeout(() => {
-    loading.textContent = 'Загрузка затянулась. Вернись в меню и попробуй ещё раз.';
+    loading.textContent = 'Всё ещё загружаем. При медленном соединении это может занять пару минут.';
   },45000);
   frame.addEventListener('load', () => {
     if (!frame.isConnected) return;
@@ -101,7 +101,7 @@ function render(game) {
 }
 
 async function json(url) {
-  const response = await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+  const response = await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(35000)});
   if (!response.ok) throw Error('HTTP '+response.status);
   return response.json();
 }

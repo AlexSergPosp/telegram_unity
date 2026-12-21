@@ -1,0 +1,10 @@
+Football samples, Creative Commons Zero (CC0 1.0 Universal).
+Files downloaded and license checked from original Freesound pages by /root.
+446639, Nicolas4677, https://freesound.org/people/Nicolas4677/sounds/446639/
+261267, musita182, https://freesound.org/people/musita182/sounds/261267/
+521825, purchasing102, https://freesound.org/people/purchasing102/sounds/521825/
+813402, Luisa_Sanchez, https://freesound.org/people/Luisa_Sanchez/sounds/813402/
+733222, andershesbol, https://freesound.org/people/andershesbol/sounds/733222/
+License https://creativecommons.org/publicdomain/zero/1.0/
+The processed football1..5.wav correspond in order to the IDs above.
+Cropping positions are recorded in production/foley/sources/football-cuts.json.
