@@ -10,13 +10,9 @@
     <link rel="preload" as="image" href="./assets/art/striker/original.png">
     <link rel="preload" as="image" href="./assets/art/striker/heads.png">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./src/ui.css">
-    <link rel="stylesheet" href="./src/pitch.css">
-    <link rel="stylesheet" href="./src/sheets.css">
-    <link rel="stylesheet" href="./src/map.css">
-    <link rel="stylesheet" href="./src/team.css">
-    <link rel="stylesheet" href="./src/keeper.css">
-    <link rel="stylesheet" href="./src/training.css">
+    <link rel="preload" as="image" href="./assets/art/lineup.webp">
+    <link rel="preload" as="image" href="./assets/art/team/06.webp">
+    <link rel="stylesheet" href="./src/game.min.css">
   </head>
   <body>
     <main class="game" id="game">
@@ -43,7 +39,7 @@
             <div class="health"><div class="health-loss"></div><div id="health-fill"></div><b id="health-label"></b></div>
           </div>
         </div>
-        <div class="sprite keeper" id="keeper"><img src="./assets/art/team/01.webp" alt="" draggable="false"></div>
+        <div class="sprite keeper" id="keeper"><img src="./assets/art/team/06.webp" alt="" draggable="false"></div>
         <div class="sprite striker" id="striker" aria-hidden="true"></div>
         <canvas id="motion" class="motion" aria-hidden="true"></canvas>
         <div class="callout" id="callout" aria-hidden="true" hidden><strong></strong><b></b></div>
@@ -80,6 +76,6 @@
         <div id="sheet-body"></div>
       </div></dialog>
     </main>
-    <script type="module" src="./src/main.mjs"></script>
+    <script type="module" src="./src/game.min.js"></script>
   </body>
 </html>

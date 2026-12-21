@@ -1,3 +1,4 @@
+import { preloadKeepers } from './warmup.mjs';
 import { showLeague } from './world-map.mjs';
 import { bossTip } from './campaign.mjs';
 import { scenery } from './stadium.mjs';
@@ -23,7 +24,6 @@ const nodes = Object.fromEntries([
   'league', 'bench', 'team', 'expand', 'sizes', 'press', 'sheet', 'sheet-title', 'sheet-body', 'close-sheet',
 ].map(id => [id, byId(id)]));
 createTeam(nodes.team);
-
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -37,11 +37,11 @@ function load() {
 let match = new Match(load());
 const audio = new GameSound(demoSilent || read(SOUND) === 'off');
 const keeperImage = nodes.keeper.querySelector('img');
-const keepers = new Map(opponents.map(opponent => {
-  const image = new Image();
-  image.src = opponent.src;
-  return [opponent.src, image];
-}));
+function startMatch() {
+  lastFrame = performance.now();
+  requestAnimationFrame(frame);
+  preloadKeepers(opponents);
+}
 const motion = new Motion({
   canvas: nodes.motion, striker: nodes.striker, keeper: nodes.keeper,
   onKick: (special,manual) => audio.play(special ? 'meteor' : 'kick', {
@@ -58,7 +58,6 @@ let autoPool = 0;
 let saveAt = 0;
 let displayedSecond = -1;
 let calloutUntil = 0;
-
 function save() {
   write(SLOT, JSON.stringify(match.state));
   saveAt = time + 1;
@@ -68,7 +67,7 @@ function draw() {
   audio.setMode(match.state.mode);
 }
 function setKeeper() {
-  keeperImage.src = keepers.get(opponentFor(match).src).src;
+  keeperImage.src = opponentFor(match).src;
 }
 function announce(title, detail, kind, duration) {
   nodes.callout.hidden = false;
@@ -87,7 +86,6 @@ function setSoundButton() {
   nodes.sound.setAttribute('aria-label', audio.silent ? 'Включить звук' : 'Выключить звук');
   drawIcon(nodes.sound.querySelector('canvas'), audio.silent ? 'mute' : 'sound');
 }
-
 function enter(event) {
   motion.reset();
   setKeeper();
@@ -145,7 +143,6 @@ function manual(event, corner = null) {
   }
   input.tap(corner,motion.shot,time);
 }
-
 function frame(now) {
   const elapsed = Math.max(0, Math.min(.08, (now - lastFrame) / 1000));
   lastFrame = now;
@@ -296,4 +293,5 @@ setKeeper();
 motion.reset();
 draw();
 if (match.onMap) showLeague(match,nodes);
-requestAnimationFrame(frame);
+if (document.readyState === "complete") startMatch();
+else addEventListener("load",startMatch,{once:true});

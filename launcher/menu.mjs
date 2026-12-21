@@ -71,11 +71,14 @@ function play(game, button) {
   frame.allow = 'autoplay; fullscreen; gamepad';
   frame.src = game.url;
   const loading = el('loading');
+  loading.style.pointerEvents = '';
   loading.hidden = false;
-  loading.textContent = 'Загрузка…';
+  loading.textContent = 'Загружаем «'+game.title+'»…';
   timer = setTimeout(() => {
     loading.textContent = 'Загрузка затянулась. Вернись в меню и попробуй ещё раз.';
-  },18000);
+    loading.style.pointerEvents = "none";
+    setTimeout(()=>{ if(frame.isConnected) loading.hidden = true; },3500);
+  },45000);
   frame.addEventListener('load', () => {
     if (!frame.isConnected) return;
     clearTimeout(timer);
