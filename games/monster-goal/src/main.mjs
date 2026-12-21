@@ -100,7 +100,7 @@ function enter(event) {
     announce('УРОВЕНЬ ' + match.localZone, scenery(match.state.zone).venue, 'next', 1);
   } else if (event === 'timeout') {
     audio.play('timeout');
-    announce('ВРЕМЯ ВЫШЛО', 'Усиль команду и бери реванш', 'timeout', 1.2);
+    announce('У босса ' + match.lastMiss + '% HP', 'Усиль команду ↓', 'timeout', 3);
   } else if (match.onMap) {
     audio.play('final');
     showLeague(match,nodes);

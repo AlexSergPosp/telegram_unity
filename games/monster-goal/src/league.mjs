@@ -7,18 +7,27 @@ export const ZONES = MATCHES.length * 100;
 export const GOALS = 10;
 export const BOSS_TIME = 30;
 
-// Compensate for team power jumps as the first perks and new recruits come online.
-const cupRounds = [1,.90,.74,1.17,1.2,1.25,1.6,1.7,1.8,3.6,1.65,1.9,1.85,1.82,1.78,1.6,1.28,1.22,1.24,1.14];
+// Fixed checkpoints. A recruit or a lucky payout never increases a rival's HP.
+const bossHp = [
+  7600, 13400, 19300, 41000, 53000, 83600, 180000, 251000, 366000, 1100000,
+  1500000, 2470000, 3180000, 5150000, 8950000, 15400000, 20500000, 40800000, 61500000, 116000000,
+];
+// The nine fixtures before each boss interpolate between these two anchors.
+const grounds = [
+  [10,470], [520,1100], [1170,1740], [1850,3440], [3550,4460], [4700,6700],
+  [7300,11500], [12500,17100], [18100,27500], [29600,55000],
+  [61000,95000], [103000,148000], [155000,232000], [242000,320000], [350000,570000],
+  [620000,995000], [1050000,1670000], [1830000,3100000], [3330000,5750000], [6120000,9100000],
+];
+const intro = [10,55,94,138,192,248,320,390,470];
 export function zoneStats(zone) {
-  const boss = zone % 10 === 0;
-  const n = Math.max(0, Math.min(ZONES - 1, zone - 1));
-  // Gradual global curve. A new championship continues the same economy.
-  const hp = Math.ceil((10 * 1.06 ** n + 10 * n) * (1 + Math.min(n / 10, 2)));
-  const reward = Math.ceil(2 * 1.047 ** n);
+  const n = Math.max(0, Math.min(ZONES-1, zone-1));
+  const boss = n%10 === 9;
   const stage = Math.floor(n/10);
-  const field = 1 + .38 * Math.max(0,1-Math.abs(n-104)/58);
-  const factor = boss ? (14 - 4 * n / (ZONES - 1))*cupRounds[stage] : field;
-  return { boss, hp: Math.ceil(hp * factor), reward: reward * (boss ? 15 : 1) };
+  const [start,end] = grounds[stage];
+  const hp = boss ? bossHp[stage] : intro[n] ?? Math.round(start*(end/start)**((n%10)/8));
+  const reward = Math.ceil(2 * 1.047 ** n);
+  return {boss,hp,reward:reward*(boss ? 15 : 1)};
 }
 
 const doubles = [10, 25, 50].map((level, index) => ({

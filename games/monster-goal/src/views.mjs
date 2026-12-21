@@ -2,7 +2,7 @@ import { shortAmount } from './amount.mjs';
 import { BOSS_TIME, GOALS, SKILLS } from './league.mjs';
 import { paintTraining } from './training-view.mjs';
 import { SQUADS, BOSSES } from './champions.mjs';
-import { bossTip, chapter, local, worldName, keeperRank, keeperSlot } from './campaign.mjs';
+import { bossTip, chapter, local, worldName, TRAINING_REWARD, keeperRank, keeperSlot } from './campaign.mjs';
 
 const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const compact = new Intl.NumberFormat('ru-RU', { notation: 'compact', maximumFractionDigits: 1 });
@@ -22,7 +22,7 @@ export function opponentFor(match) {
   if(!variants.has(key)){
     const original=pool[(zone*5 + chapter(zone)*3 + slot*step)%pool.length];
     const rank=keeperRank(match.state);
-    variants.set(key,{...original, strength:rank, captain:rank===135,
+    variants.set(key,{...original, strength:rank, captain:slot===9 && rank>100,
       accent:colors[chapter(zone)%10]});
   }
   return variants.get(key);
@@ -35,7 +35,7 @@ function perkLabel(perk, player) {
   return (player.dps ? 'Автоурон' : 'Сила Лёхи') + ' ×' + format(perk.factor);
 }
 
-function paintProgress({state}, nodes) {
+function paintProgress({state,bossPractice}, nodes) {
   const { mode, zone, goals, remaining, highest } = state;
   const track = nodes.progress;
   nodes['match-index'].textContent = mode === 'practice' ? 'Тренировка · ' + local(zone) : worldName(zone) + ' · ' + local(zone) + '/100';
@@ -52,7 +52,7 @@ function paintProgress({state}, nodes) {
     track.firstElementChild.style.transform = 'scaleX(' + remaining/BOSS_TIME + ')';
     nodes['round-label'].textContent = state.transition ? 'Победа!' : 'Босс · ' + Math.ceil(remaining) + ' с';
   } else {
-    nodes['round-label'].textContent = mode === 'practice' ? worldName(highest) + ' · ' + local(highest) : 'Кубок твой!';
+    nodes['round-label'].textContent = bossPractice ? 'Монеты ×' + TRAINING_REWARD(zone) : mode === 'practice' ? worldName(highest) + ' · ' + local(highest) : 'Кубок твой!';
   }
 }
 
@@ -83,7 +83,7 @@ export function paint(match, nodes, quantity) {
   nodes['pitch-hint'].hidden = mode !== 'boss' || Boolean(state.transition);
   nodes.rematch.hidden = mode !== 'practice';
   nodes.rematch.disabled = !match.canReplayBoss;
-  nodes.rematch.textContent = (state.highest % 10 ? 'Вернуться' : 'Реванш') + ' · Уровень ' + local(state.highest);
+  nodes.rematch.textContent = (state.highest % 10 ? 'Вернуться · Уровень ' : 'Реванш · Босс ') + local(state.highest);
   const aim = match.corners.choice ? '1 — монеты, 2 — усиленный удар.'
     : 'Углы от 1 до 4, слева направо, начиная сверху. Звезда в углу ' + (match.corners.target+1) +
       '. В серии ' + match.corners.streak + ' из 3.';

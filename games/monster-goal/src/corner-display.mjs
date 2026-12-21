@@ -1,3 +1,4 @@
+import { FOCUS_BONUS, FOCUS_SECONDS } from './campaign.mjs';
 import { shortAmount } from './amount.mjs';
 import { cornerPoint } from './aim.mjs';
 import { cornerCoins, POWER_TAPS } from './corners.mjs';
@@ -131,11 +132,13 @@ export class CornerDisplay {
     g.save();
     g.translate(cx,cy);
     g.scale(k,k);
-    const label=['БЕЙ ПО ЗВЕЗДЕ','ЕЩЁ 2 ЗВЕЗДЫ','ЕЩЁ 1 ЗВЕЗДА','ВЫБЕРИ УГОЛ'][corners.streak];
+    const active=state.mode==='boss' && state.focus>0;
+    const boost=active ? '+'+FOCUS_BONUS+'% · '+state.focus.toFixed(1).replace('.',',')+' с' : '★ +'+FOCUS_BONUS+'% НА '+FOCUS_SECONDS+' С';
+    const label=state.mode==='boss' && !corners.choice ? boost : ['БЕЙ ПО ЗВЕЗДЕ','ЕЩЁ 2 ЗВЕЗДЫ','ЕЩЁ 1 ЗВЕЗДА','ВЫБЕРИ УГОЛ'][corners.streak];
     const notice=age<.82 && info.kind!=='star';
     const detail=!notice ? label : info.kind==='miss' ? (info.goal?'ГОЛ!':'МИМО ЗВЕЗДЫ') :
       info.kind==='coins' ? '+'+info.coins+' МОН.' : 'МОЩНЫЙ УДАР!';
-    text(g,detail,0,-18,detail.length>13?11:12,notice&&info.kind==='miss'?'#ffbd93':corners.choice?yellow:cream);
+    text(g,detail,0,-18,detail.length>13?11:12,notice&&info.kind==='miss'?'#ffbd93':corners.choice||active?yellow:cream);
     for(let i=0;i<3;i++){
       const pulse=!this.reduced && i+1===info?.streak && age>.27 && age<.54;
       star(g,(i-1)*24,1,11+(pulse?3*Math.sin((age-.27)*Math.PI/.27):0),i<corners.streak);

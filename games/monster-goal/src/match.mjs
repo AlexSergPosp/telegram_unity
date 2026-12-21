@@ -1,10 +1,10 @@
-import { exploit, fixtureValue } from './campaign.mjs';
+import { exploit, fixtureValue, fixtureHealth, FOCUS_SECONDS, FOCUS_BONUS, TRAINING_REWARD, keeperSlot } from './campaign.mjs';
 import { strikerSkill, wingSkill, supportDamage, rebaseWait, restoreTechniques } from './training.mjs';
 import { Corners } from './corners.mjs';
 import { BOSS_TIME, GOALS, TEAM, ZONES, quote, teamStats, zoneStats } from './league.mjs';
 
 const fresh = () => ({
-  version: 5, charge: 0, assistWait: 0, zone: 1, highest: 1, savedGoals: 0, goals: 0, totalGoals: 0, mode: 'warmup',
+  version: 5, balance: 2, focus: 0, charge: 0, assistWait: 0, zone: 1, highest: 1, savedGoals: 0, goals: 0, totalGoals: 0, mode: 'warmup',
   hp: zoneStats(1).hp, remaining: 0, coins: 0, transition: null, bonus: false,
   players: Object.fromEntries(TEAM.map(({ id }) => [id, { level: 0, perks: 0 }])),
   skills: { press: 0 },
@@ -27,6 +27,19 @@ function migrate(old) {
   state.hp = zoneStats(state.zone).hp;
   delete state.assistWait;
   return restoreTechniques(state);
+}
+
+// Preserve the fraction left on a keeper from a 0.8.5 match, including a half-played boss.
+function migrateHealth(state) {
+  if (state.balance === 2 || state.transition || !state.hp) return;
+  const n = state.zone - 1;
+  const cups = [1,.90,.74,1.17,1.2,1.25,1.6,1.7,1.8,3.6,1.65,1.9,1.85,1.82,1.78,1.6,1.28,1.22,1.24,1.14];
+  const hp = Math.ceil((10 * 1.06 ** n + 10 * n) * (1 + Math.min(n / 10, 2)));
+  const boss = state.zone % 10 === 0;
+  const scale = boss ? (14 - 4*n/199)*cups[Math.floor(n/10)] : 1 + .38*Math.max(0,1-Math.abs(n-104)/58);
+  const rank = boss || !n ? 100 : [100,80,85,115,90,100,120,85,90,135][keeperSlot(state)];
+  const oldMax = Math.round(Math.ceil(hp * scale) * rank / 100);
+  state.hp = Math.ceil(state.hp * fixtureHealth(zoneStats(state.zone).hp,state) / oldMax);
 }
 
 function restore(data) {
@@ -57,6 +70,9 @@ function restore(data) {
     }
     if (copy.hp > zoneStats(copy.zone).hp) copy.hp = zoneStats(copy.zone).hp;
   }
+  if (data.version === 5) migrateHealth(copy);
+  copy.balance = 2;
+  if (!(copy.focus >= 0 && copy.focus <= FOCUS_SECONDS) || copy.mode !== 'boss') copy.focus = 0;
   return restoreTechniques(copy);
 }
 
@@ -78,8 +94,9 @@ export class Match {
     this.enter(101);
     return true;
   }
-  get maxHp() { return fixtureValue(zoneStats(this.state.zone).hp,this.state); }
-  get goalReward() { return fixtureValue(zoneStats(this.state.zone).reward,this.state) * (this.state.bonus ? 10 : 1); }
+  get maxHp() { return fixtureHealth(zoneStats(this.state.zone).hp,this.state); }
+  get goalReward() { return fixtureValue(zoneStats(this.state.zone).reward,this.state) * (this.state.bonus ? 3 : 1) * (this.bossPractice ? TRAINING_REWARD(this.state.zone) : 1); }
+  get bossPractice() { return this.state.mode === 'practice' && this.state.highest%10 === 0 && this.state.zone === this.state.highest-1; }
   get canReplayBoss() { return this.state.mode === 'practice' && this.canShoot; }
 
   enter(zone, mode) {
@@ -87,6 +104,7 @@ export class Match {
     this.flying = null;
     const field = zoneStats(zone);
     if (state.zone !== zone) state.goals = 0;
+    state.focus = 0;
     state.zone = zone;
     state.highest = Math.max(zone, state.highest);
     state.mode = mode ?? (field.boss ? 'boss' : 'warmup');
@@ -122,9 +140,11 @@ export class Match {
       return changed ? 'zone' : 'opponent';
     }
     if (state.mode === 'boss') {
+      state.focus = Math.max(0,(state.focus || 0) - seconds);
       // A ball already off the boot is the last play before the whistle.
       state.remaining = Math.max(this.flying ? .001 : 0, state.remaining - seconds);
       if (!state.remaining) {
+        this.lastMiss = Math.ceil(100 * state.hp / this.maxHp);
         this.enter(state.zone - 1, 'practice');
         return 'timeout';
       }
@@ -168,7 +188,8 @@ export class Match {
     const opening = state.mode==='boss' ? exploit(state.zone,{
       meteor, assist, taps, aim, precision:precision.kind, seconds:Math.max(0,state.remaining - flight),
     }) : 0;
-    const damage = base + Math.round(base * opening / 100);
+    const focus = state.mode==='boss' && (precision.kind==='star' || state.focus > flight);
+    const damage = base + Math.round(base * (opening + (focus ? FOCUS_BONUS : 0)) / 100);
     const goal = damage >= state.hp;
     const event = { damage, opening, assist, meteor, ready, precision, critical: this.isCritical(taps) || precision.kind==='power',
       goal, reward: precision.coins + (goal ? this.goalReward : 0), boss: state.mode === 'boss' };
@@ -182,6 +203,7 @@ export class Match {
     const { kick, gain, trial, event } = plan;
     const { meteor, assist, damage } = event;
     const state = this.state;
+    if (event.boss && event.precision.kind==='star') state.focus = FOCUS_SECONDS;
     if (trial) Object.assign(this.corners.state,trial.state);
     const striker = strikerSkill(kick.striker);
     const wing = wingSkill(kick.wing);

@@ -28,6 +28,7 @@ const rules = [
 ];
 export function bossTip(zone) {
   const [name,,percent] = rules[chapter(zone)];
+  if (zone===10) return 'Звезда +' + (percent+FOCUS_BONUS) + '% · затем +' + FOCUS_BONUS + '% на ' + FOCUS_SECONDS + ' с';
   return name + '  +' + percent + '%';
 }
 export function exploit(zone,play) {
@@ -36,7 +37,15 @@ export function exploit(zone,play) {
 }
 
 // A ten-goal fixture ramps towards a captain. Keep the defeated keeper until the net settles.
-const cuts = [100,80,85,115,90,100,120,85,90,135];
+const cuts = [100,85,96,115,94,108,120,100,112,160];
+const debut = [10,14,18,22,28,34,40,45,52,70];
+export function fixtureHealth(value,state) {
+  if (state.zone === 1) return debut[keeperSlot(state)];
+  return fixtureValue(value,state);
+}
+export const TRAINING_REWARD = zone => zone <= 100 ? 5 : 8;
+export const FOCUS_SECONDS = 2;
+export const FOCUS_BONUS = 30;
 export function keeperSlot(state) {
   return Math.max(0,state.goals-Number(Boolean(state.transition))) % 10;
 }
